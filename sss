@@ -1,0 +1,301 @@
+Форма Form1
+namespace Reg
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+        {
+            InitializeComponent();
+        private void button1_Click(object sender, EventArgs e)
+        {
+            string username = textBox1.Text;
+            string password = textBox2.Text;
+
+            if (username == "manager" && password == "abc123")
+            {
+                MessageBox.Show("Вход выполнен!");
+            }
+            else
+            {
+                MessageBox.Show("Неверный логин или пароль.");
+            }
+            {
+                this.Hide();
+                Form2 select = new Form2();
+                select.Show();
+            }
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+
+        }
+    } }
+Форма Form2
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace Reg
+{
+    public partial class Form2 : Form
+    {
+        public Form2()
+        {
+            InitializeComponent();
+        }
+        private void button1_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+            Form3 select = new Form3();
+            select.Show();
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+            Form4 select = new Form4();
+            select.Show();
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+            Form5 select = new Form5();
+            select.Show();
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Форма Form3
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace Reg
+{
+    public partial class Form3 : Form
+    {
+        public Form3()
+        {
+            InitializeComponent();
+        }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+            Form6 select = new Form6();
+            select.Show();
+        }
+
+        private void button8_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+            Form2 select = new Form2();
+            select.Show();
+        } } }
+Форма Form4
+	using Microsoft.VisualBasic.Logging;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace Reg
+{
+    public partial class Form4 : Form
+    {
+        BD BD = new BD();
+        public Form4()
+        {
+            InitializeComponent();
+        }
+            this.Hide();
+            Form2 select = new Form2();
+            select.Show();
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            var text1 = textBox1.Text;
+            var text2 = textBox2.Text;
+            var text3 = textBox3.Text;
+            var text4 = textBox4.Text;
+            var text5 = textBox5.Text;
+            string zapros = $"insert into Customers (Name, LastName, NumberPhone, Mail, Address) Values('{text1}','{text2}','{text3}','{text4}','{text5}')";
+            SqlCommand command = new SqlCommand(zapros, BD.getConnection());
+            BD.openConnection();
+            command.ExecuteNonQuery();
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Форма Form5
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+
+namespace Reg
+{
+    public partial class Form5 : Form
+    {
+        BD BD = new BD();
+        public Form5()
+        {
+            InitializeComponent();
+        {
+            this.Hide();
+            Form2 select = new Form2();
+            select.Show();
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            var text1 = textBox1.Text;
+            var text2 = textBox2.Text;
+            string zapros = $"insert into IAO (CustomersID, ListProductsID) Values('{text1}','{text2}')";
+            SqlCommand command = new SqlCommand(zapros, BD.getConnection());
+            BD.openConnection();
+            command.ExecuteNonQuery();
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Форма Form6
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+
+namespace Reg
+{
+    public partial class Form6 : Form
+    {
+        BD BD = new BD();
+        public Form6()
+        {
+            InitializeComponent();
+        }
+        private void button1_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+            Form3 select = new Form3();
+            select.Show();
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            var text1 = textBox1.Text;
+            var text2 = textBox2.Text;
+            var text3 = textBox3.Text;
+            var text4 = textBox4.Text;
+            string zapros = $"insert into Products (Name, Size, Color, Price) Values('{text1}','{text2}','{text3}','{text4}')";
+            SqlCommand command = new SqlCommand(zapros, BD.getConnection());
+            BD.openConnection();
+            command.ExecuteNonQuery();
+        }
+}
+}
